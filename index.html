@@ -1080,7 +1080,10 @@
           <p id="selected-nostalgia" class="panel-copy selected-name" hidden>NOSTALGIA CORE // SOMETHING HERE MISSES YOU.</p>
           <p id="selected-cottage" class="panel-copy selected-name" hidden>COTTAGE CORE // THE WINDOWS ARE LIT.</p>
           <p id="selected-street" class="panel-copy selected-name" hidden>STREET CORE // THE ROAD GOES ON FOREVER.</p>
-          <div class="action-row"><button type="button" class="action" data-back="gallery-view">← CHOOSE AGAIN</button></div>
+          <div class="action-row">
+            <button type="button" class="action" data-back="gallery-view">← CHOOSE AGAIN</button>
+            <button id="enter-selected-button" type="button" class="action">ENTER WORLD →</button>
+          </div>
         </div>
       </section>
     </main>
@@ -1162,6 +1165,7 @@
     let advanceTimer;
     let approved = [];
     let generatedWinner = "unknown";
+    let selectedCore = null;
 
     function showView(id) {
       clearTimeout(transitionTimer);
@@ -1349,7 +1353,7 @@
       clearTimeout(transitionTimer);
       transitionTimer = setTimeout(() => {
         if (generatedWinner === "cottage") {
-          window.location.href = "cottage-dream-world.html";
+          window.location.href = "cottage-core.html";
         } else if (generatedWinner === "street") {
           window.location.href = "street-core.html";
         } else if (generatedWinner === "nostalgia") {
@@ -1363,11 +1367,23 @@
     });
     document.querySelectorAll(".core-card").forEach(button => {
       button.addEventListener("click", () => {
+        selectedCore = button.dataset.core;
         document.querySelectorAll(".selected-name").forEach(label => {
           label.hidden = label.id !== "selected-" + button.dataset.core;
         });
         showView("selected-view");
       });
+    });
+    document.getElementById("enter-selected-button").addEventListener("click", () => {
+      const destinations = {
+        dream: "dream-core.html",
+        nostalgia: "nostalgia-core.html",
+        cottage: "cottage-core.html",
+        street: "street-core.html"
+      };
+      if (selectedCore && destinations[selectedCore]) {
+        window.location.href = destinations[selectedCore];
+      }
     });
     document.querySelectorAll("[data-back]").forEach(button => {
       button.addEventListener("click", () => showView(button.dataset.back));
