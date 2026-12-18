@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cottage Core // Quiet World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    html, body { min-height: 100%; }
+    html { overflow-y: auto; }
+    body { overflow-x: hidden; }
+    body { color: #5a3d2e; background: #cfd6bd; }
+    :root { --boredom: 0; }
+    .stage { position: relative; min-height: 100vh; overflow: hidden; animation: enter-world 1.2s ease both; }
+    .bg {
+      position: absolute;
+      inset: -4%;
+      background: url("https://images.pexels.com/photos/100457/pexels-photo-100457.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover;
+      filter: blur(14px) saturate(.9);
+      transform: scale(1.1);
+    }
+    .wash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, rgba(250,240,225,.25), rgba(222,200,205,.5) 80%), linear-gradient(180deg, rgba(230,223,240,.4), rgba(244,236,220,.3));
+    }
+    .rib {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 46px;
+      z-index: 6;
+      background: linear-gradient(90deg, rgba(107,122,79,.55) 50%, transparent 50%) 0 0/16px 16px, linear-gradient(rgba(107,122,79,.55) 50%, transparent 50%) 0 0/16px 16px, #f3ebd6;
+      box-shadow: 0 0 20px rgba(60,40,20,.3);
+    }
+    .rib.l { left: 1.2vw; }
+    .rib.r { right: 1.2vw; }
+    .lace { position: absolute; top: 0; bottom: 0; width: 18px; z-index: 7; background: radial-gradient(circle at 0 9px, transparent 7px, #faf4e6 8px) 0 0/18px 18px; }
+    .lace.l { left: calc(1.2vw + 46px); }
+    .lace.r { right: calc(1.2vw + 46px); transform: scaleX(-1); }
+    .feed {
+      position: relative;
+      z-index: 5;
+      width: min(430px,70vw);
+      margin: 0 auto;
+      padding: 110px 0 160px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      filter: blur(calc(var(--boredom) * 4px)) saturate(calc(1 - var(--boredom) * .55));
+    }
+    .card { position: relative; background: #fffaf0; padding: 13px 13px 0; box-shadow: 0 30px 70px -20px rgba(60,40,20,.7), 0 0 50px rgba(255,235,220,.5); }
+    .start-card { position: relative; background: #fffaf0; padding: 13px 13px 0; box-shadow: 0 30px 70px -20px rgba(60,40,20,.7), 0 0 50px rgba(255,235,220,.5); }
+    .start-card .im { height: min(54vh,500px); background-size: cover; background-position: center; }
+    .start-card .cap { height: 56px; display: flex; align-items: center; justify-content: space-between; font: italic 500 23px "Cormorant Garamond", serif; }
+    .start-card .cap small { font: 10px "Special Elite", monospace; letter-spacing: .2em; color: #6b7a4f; text-transform: uppercase; }
+    .im { background-size: cover; background-position: center; }
+    .cap { height: 56px; display: flex; align-items: center; justify-content: space-between; font: italic 500 23px "Cormorant Garamond", serif; }
+    .cap small { font: 10px "Special Elite", monospace; letter-spacing: .2em; color: #6b7a4f; text-transform: uppercase; }
+    .c1 { opacity: .75; filter: blur(2px); }
+    .c1 .im { height: 280px; }
+    .c2 .im { height: min(54vh,500px); }
+    .c3 { opacity: .85; filter: blur(1.5px); }
+    .c3 .im { height: 360px; }
+    .tape { position: absolute; top: -13px; width: 100px; height: 26px; background: rgba(169,193,198,.8); z-index: 2; }
+    .tape.a { left: 50%; transform: translateX(-50%) rotate(-2deg); }
+    .tape.b { left: -24px; top: 16px; transform: rotate(-40deg); background: rgba(217,169,164,.8); }
+    .tape.c { right: -24px; top: 16px; transform: rotate(40deg); background: rgba(212,160,90,.7); }
+    .scrap { position: absolute; background: #fffaf0; padding: 8px; box-shadow: 0 20px 40px -18px rgba(60,40,20,.6); z-index: 4; }
+    .scrap i { display: block; width: 100%; height: 100%; background-size: cover; background-position: center; }
+    .strip { position: absolute; z-index: 8; font: 15px "Special Elite", monospace; background: #e6cfae; color: #5a3d2e; padding: 4px 10px; box-shadow: 0 3px 6px rgba(0,0,0,.25); clip-path: polygon(0 8%,3% 0,97% 4%,100% 0,100% 92%,97% 100%,2% 96%,0 100%); }
+    .hw { position: absolute; z-index: 8; font: 700 34px Caveat, cursive; color: #fffaf0; text-shadow: 0 2px 6px rgba(60,40,20,.7); }
+    .lan { position: absolute; top: 0; z-index: 9; width: 34px; height: 70px; transform-origin: top center; animation: sw 5s ease-in-out infinite alternate; }
+    .lan:before { content: ""; position: absolute; left: 16px; top: -200px; width: 1.5px; height: 200px; background: #4d5a38; }
+    .lan b { position: absolute; left: 0; bottom: 0; width: 34px; height: 52px; background: radial-gradient(#fff3b0,#f4c76a 60%,#d4a05a); border: 2.5px solid #5a3d2e; border-radius: 4px 4px 8px 8px; box-shadow: 0 0 40px 14px rgba(255,214,120,.65); }
+    .lan:after { content: ""; position: absolute; left: 5px; top: 0; width: 24px; height: 14px; border: 2.5px solid #5a3d2e; border-bottom: 0; border-radius: 14px 14px 0 0; }
+    .vine { position: absolute; top: -10px; z-index: 9; pointer-events: none; }
+    .blanket {
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      bottom: -40px;
+      height: 170px;
+      z-index: 11;
+      transform: rotate(-1.2deg);
+      background: linear-gradient(90deg,rgba(181,101,74,.5) 50%,transparent 50%) 0 0/48px 48px, linear-gradient(rgba(181,101,74,.5) 50%,transparent 50%) 0 0/48px 48px, #f7ecd9;
+      border-top: 12px dotted #faf4e6;
+      box-shadow: 0 -10px 30px rgba(60,40,20,.35);
+    }
+    .pic { position: absolute; z-index: 12; bottom: 48px; filter: drop-shadow(0 8px 8px rgba(60,40,20,.4)); border: 6px solid #fffaf0; background-size: cover; }
+    .pic { background-image: url("https://images.pexels.com/photos/210182/pexels-photo-210182.jpeg?auto=compress&cs=tinysrgb&w=800"); }
+    .pic.bk { left: 7vw; width: 150px; height: 110px; transform: rotate(-5deg); }
+    .pic.br { left: 17vw; width: 130px; height: 130px; transform: rotate(4deg); bottom: 34px; }
+    .pic.bi { right: 9vw; width: 160px; height: 120px; transform: rotate(5deg); }
+    .pic.ca { right: 20vw; width: 120px; height: 120px; transform: rotate(-6deg); bottom: 30px; }
+    .hud { position: fixed; top: 20px; left: 0; right: 0; display: flex; justify-content: center; z-index: 20; font: italic 600 26px "Cormorant Garamond", serif; color: #fffaf0; text-shadow: 0 2px 10px rgba(60,40,20,.6); }
+    .rec { position: fixed; top: 24px; right: calc(1.2vw + 80px); z-index: 20; font: 11px "Special Elite", monospace; letter-spacing: .15em; color: #fffaf0; text-shadow: 0 1px 4px #000; }
+    .scrap, .strip, .hw, .lan { position: fixed; }
+    .rec:before { content: "● "; color: #e04a3a; animation: rec-blink 1.6s infinite; }
+    .intro { text-align: center; color: #fffaf0; padding: 80px 0 70px; }
+    .intro small { font: 10px "Special Elite", monospace; letter-spacing: .28em; text-transform: uppercase; }
+    .intro h1 { margin: 16px 0 10px; font: italic 500 clamp(48px,7vw,78px)/.95 "Cormorant Garamond", serif; text-shadow: 0 4px 24px rgba(60,40,20,.55); }
+    .intro p { font: 700 28px Caveat, cursive; }
+    .loop-end { text-align: center; padding: 40px 0 20px; font: 700 24px Caveat, cursive; color: #5a3d2e; }
+    .loop-end small { display: block; margin-top: 8px; font: 9px "Special Elite", monospace; letter-spacing: .18em; text-transform: uppercase; }
+    #cottage-void { position: fixed; inset: 0; z-index: 11000; display: grid; place-items: center; padding: 24px; background: #000; color: #fff; opacity: 0; visibility: hidden; transition: opacity 1.2s; }
+    #cottage-void.on { opacity: 1; visibility: visible; }
+    #cottage-void p { max-width: 30ch; text-align: center; font: 400 clamp(26px,4vw,52px)/1.4 "Courier New", monospace; opacity: 0; transition: opacity 3.5s; }
+    #cottage-void.show p { opacity: 1; }
+    .ff { position: absolute; z-index: 10; width: 7px; height: 7px; border-radius: 50%; background: #fff6b0; box-shadow: 0 0 12px 6px rgba(255,230,130,.8); animation: fl 9s ease-in-out infinite alternate; }
+    .pt { position: absolute; top: -30px; z-index: 10; width: 14px; height: 10px; border-radius: 70% 0 70% 0; background: #f2c7c4; animation: fall linear infinite; }
+    .haze { position: absolute; inset: 0; z-index: 13; pointer-events: none; background: radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(217,169,164,.35)), linear-gradient(180deg,rgba(230,223,240,.4),transparent 20%); }
+    .grain { position: absolute; inset: -20%; z-index: 30; pointer-events: none; opacity: .26; mix-blend-mode: multiply; animation: grain-shift .7s steps(4) infinite; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.85'/%3E%3C/svg%3E"); }
+    @keyframes sw { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+    @keyframes rec-blink { 50% { opacity: 0; } }
+    @keyframes fl { 0% { transform: translate(0,0); opacity:.2; } 50% { opacity:1; } 100% { transform: translate(40px,-70px); opacity:.3; } }
+    @keyframes fall { to { transform: translate(120px,110vh) rotate(540deg); } }
+    @keyframes grain-shift { 25% { transform: translate(-2%,1%); } 50% { transform: translate(1%,-2%); } 75% { transform: translate(-1%,-1%); } }
+    @keyframes enter-world { from { opacity: 0; filter: blur(10px); } to { opacity: 1; filter: blur(0); } }
+    @media(max-width:800px) {
+      .scrap,.strip,.pic.br,.pic.ca,.hw { display: none; }
+      .pic.bk { left: 3vw; }
+      .pic.bi { right: 3vw; }
+      .rec { display: none; }
+      .hud { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="bg"></div>
+    <div class="wash"></div>
+    <div class="rib l"></div>
+    <div class="rib r"></div>
+    <div class="lace l"></div>
+    <div class="lace r"></div>
+    <div class="hud">a quiet world, just for you</div>
+    <div class="rec">PLAY ▸ 00:14:07</div>
+
+    <svg class="vine" style="left:0" width="46vw" height="220" viewBox="0 0 460 220" fill="none">
+      <path d="M0 20 C80 60 150 10 240 50 S400 30 460 70" stroke="#4d5a38" stroke-width="3"/>
+      <g fill="#6b7a4f">
+        <ellipse cx="40" cy="50" rx="16" ry="8" transform="rotate(30 40 50)"/><ellipse cx="90" cy="48" rx="16" ry="8" transform="rotate(-30 90 48)"/><ellipse cx="140" cy="40" rx="16" ry="8" transform="rotate(35 140 40)"/><ellipse cx="190" cy="36" rx="16" ry="8" transform="rotate(-25 190 36)"/><ellipse cx="250" cy="58" rx="16" ry="8" transform="rotate(30 250 58)"/><ellipse cx="320" cy="52" rx="16" ry="8" transform="rotate(-30 320 52)"/><ellipse cx="390" cy="56" rx="16" ry="8" transform="rotate(30 390 56)"/>
+      </g>
+      <g fill="#fffaf0"><circle cx="115" cy="30" r="9"/><circle cx="215" cy="46" r="9"/><circle cx="345" cy="42" r="9"/></g>
+      <g fill="#d4a05a"><circle cx="115" cy="30" r="3"/><circle cx="215" cy="46" r="3"/><circle cx="345" cy="42" r="3"/></g>
+    </svg>
+    <svg class="vine" style="right:0;transform:scaleX(-1)" width="40vw" height="200" viewBox="0 0 460 220" fill="none">
+      <path d="M0 10 C90 70 160 0 250 60 S410 40 460 90" stroke="#4d5a38" stroke-width="3"/>
+      <g fill="#6b7a4f"><ellipse cx="60" cy="50" rx="16" ry="8" transform="rotate(30 60 50)"/><ellipse cx="130" cy="46" rx="16" ry="8" transform="rotate(-30 130 46)"/><ellipse cx="210" cy="40" rx="16" ry="8" transform="rotate(35 210 40)"/><ellipse cx="290" cy="62" rx="16" ry="8" transform="rotate(-30 290 62)"/><ellipse cx="370" cy="64" rx="16" ry="8" transform="rotate(30 370 64)"/></g>
+      <g fill="#f2c7c4"><circle cx="95" cy="40" r="9"/><circle cx="250" cy="48" r="9"/><circle cx="330" cy="66" r="9"/></g>
+    </svg>
+
+    <div class="lan" style="left:18vw;animation-delay:-1s"><b></b></div>
+    <div class="lan" style="left:30vw;top:20px;animation-delay:-3s;transform:scale(.8)"><b></b></div>
+    <div class="lan" style="right:19vw;top:10px;animation-delay:-2s"><b></b></div>
+
+    <div class="scrap" style="left:6vw;top:13vh;width:min(250px,17vw);height:min(340px,42vh);transform:rotate(-6deg)">
+      <i style="background-image:url('https://images.pexels.com/photos/167964/pexels-photo-167964.jpeg?auto=compress&cs=tinysrgb&w=700')"></i>
+    </div>
+    <div class="scrap" style="left:3.5vw;top:56vh;width:min(180px,12vw);height:min(180px,12vw);transform:rotate(5deg);filter:blur(1.5px)">
+      <i style="background-image:url('https://images.pexels.com/photos/803975/pexels-photo-803975.jpeg?auto=compress&cs=tinysrgb&w=600')"></i>
+    </div>
+    <div class="scrap" style="left:19vw;top:47vh;width:min(170px,12vw);height:min(220px,28vh);transform:rotate(7deg);filter:blur(2px);opacity:.9">
+      <i style="background-image:url('https://images.pexels.com/photos/210182/pexels-photo-210182.jpeg?auto=compress&cs=tinysrgb&w=600')"></i>
+    </div>
+    <div class="strip" style="left:8vw;top:60vh;transform:rotate(-3deg)">she's an old soul with young eyes.</div>
+    <div class="hw" style="left:15vw;top:9vh;transform:rotate(-6deg)">my dearest,</div>
+
+    <div class="scrap" style="right:6vw;top:11vh;width:min(230px,16vw);height:min(300px,38vh);transform:rotate(5deg)">
+      <i style="background-image:url('https://images.pexels.com/photos/803975/pexels-photo-803975.jpeg?auto=compress&cs=tinysrgb&w=700')"></i>
+    </div>
+    <div class="scrap" style="right:4vw;top:55vh;width:min(190px,13vw);height:min(190px,13vw);transform:rotate(-6deg);filter:blur(1.5px)">
+      <i style="background-image:url('https://images.pexels.com/photos/210182/pexels-photo-210182.jpeg?auto=compress&cs=tinysrgb&w=600')"></i>
+    </div>
+    <div class="scrap" style="right:19vw;top:40vh;width:min(150px,11vw);height:min(190px,24vh);transform:rotate(-8deg);filter:blur(2.5px);opacity:.85">
+      <i style="background-image:url('https://images.pexels.com/photos/100457/pexels-photo-100457.jpeg?auto=compress&cs=tinysrgb&w=600')"></i>
+    </div>
+    <div class="strip" style="right:7vw;top:49vh;transform:rotate(3deg)">that still lives inside of me</div>
+    <div class="hw" style="right:14vw;top:8vh;transform:rotate(5deg)">nothing to worry about</div>
+
+    <div class="feed">
+      <div class="intro">
+        <small>Generated from your approved fragments</small>
+        <h1>a little cottage<br>of your own</h1>
+        <p>stay as long as you like, dear</p>
+      </div>
+      <div class="start-card">
+        <div class="im" style="background-image:url('assets/design-4.png')"></div>
+        <div class="cap"><span>Into the green</span><small>Start 01</small></div>
+      </div>
+      <div class="start-card">
+        <div class="im" style="background-image:url('assets/design-5.png')"></div>
+        <div class="cap"><span>A pink afternoon</span><small>Start 02</small></div>
+      </div>
+      <div class="start-card">
+        <div class="im" style="background-image:url('assets/design-6.png')"></div>
+        <div class="cap"><span>The little cottage</span><small>Start 03</small></div>
+      </div>
+      <div class="start-card">
+        <div class="im" style="background-image:url('assets/design-8.png')"></div>
+        <div class="cap"><span>The wishing well</span><small>Start 04</small></div>
+      </div>
+      <div class="start-card">
+        <div class="im" style="background-image:url('assets/portrait.jpg')"></div>
+        <div class="cap"><span>Quiet in the trees</span><small>Start 05</small></div>
+      </div>
+      <div class="start-card">
+        <div class="im" style="background-image:url('assets/design-9.png')"></div>
+        <div class="cap"><span>By the lily pond</span><small>Start 06</small></div>
+      </div>
+      <div class="card c1">
+        <div class="im" style="height:280px;background-image:url('https://images.pexels.com/photos/167964/pexels-photo-167964.jpeg?auto=compress&cs=tinysrgb&w=800')"></div>
+        <div class="cap"><span>The mushroom letters</span><small>No. 06</small></div>
+      </div>
+      <div class="card c2">
+        <div class="tape a"></div><div class="tape b"></div><div class="tape c"></div>
+        <div class="im" style="background-image:url('https://images.pexels.com/photos/210182/pexels-photo-210182.jpeg?auto=compress&cs=tinysrgb&w=800');background-position:50% 70%"></div>
+        <div class="cap"><span>The willow pond</span><small>No. 07</small></div>
+      </div>
+      <div class="card c3">
+        <div class="im" style="height:360px;background-image:url('https://images.pexels.com/photos/803975/pexels-photo-803975.jpeg?auto=compress&cs=tinysrgb&w=800')"></div>
+        <div class="cap"><span>Picnic bread &amp; wildflowers</span><small>No. 08</small></div>
+      </div>
+      <div class="loop-end">
+        Look, there's nothing here.
+        <small>end of feed - returning to the beginning</small>
+      </div>
+    </div>
+    <div class="blanket"></div>
+    <div class="pic bk"></div><div class="pic br"></div><div class="pic bi"></div><div class="pic ca"></div>
+    <div class="haze"></div><div class="grain"></div>
+  </main>
+  <div id="cottage-void" aria-hidden="true"><p>Look, there's nothing here.</p></div>
+  <script src="assets/world-audio.js"></script>
+  <script>
+    const stage = document.querySelector(".stage");
+    const feed = document.querySelector(".feed");
+    const originalCards = [...feed.querySelectorAll(".card")];
+    const endMarker = feed.querySelector(".loop-end");
+    originalCards.forEach(card => feed.insertBefore(card.cloneNode(true), endMarker));
+
+    let loopCount = 0;
+    let loopHeight = 0;
+    let finalizing = false;
+    function measureLoop() {
+      loopHeight = originalCards.reduce((height, card) => height + card.offsetHeight + 26, 0) + 120;
+    }
+    measureLoop();
+    addEventListener("resize", measureLoop);
+
+    function updateLoop() {
+      const feedTop = feed.offsetTop;
+      if (loopHeight > 0 && scrollY > feedTop + loopHeight) {
+        scrollTo({ top: feedTop + (scrollY - feedTop - loopHeight), behavior: "instant" });
+        loopCount++;
+        document.querySelector(".hud").textContent =
+          ["a quiet world, just for you", "again, just for you", "the same world, again", "didn't we see this already?", "it's still nice. isn't it?"]
+          [Math.min(loopCount, 4)];
+        worldAudio.playCue("whoosh");
+      }
+      const boredom = Math.min(1, loopCount / 4);
+      document.documentElement.style.setProperty("--boredom", boredom.toFixed(3));
+      worldAudio.setBlur(boredom);
+      if (boredom >= 1 && !finalizing) {
+        finalizing = true;
+        worldAudio.crash();
+        document.getElementById("cottage-void").classList.add("on");
+        setTimeout(() => {
+          worldAudio.silence();
+          const voidScreen = document.getElementById("cottage-void");
+          voidScreen.setAttribute("aria-hidden", "false");
+          voidScreen.classList.add("show");
+        }, 5200);
+      }
+    }
+    addEventListener("scroll", updateLoop, { passive: true });
+
+    for (let i = 0; i < 26; i++) {
+      const firefly = document.createElement("div");
+      firefly.className = "ff";
+      firefly.style.left = Math.random() * 100 + "%";
+      firefly.style.top = 15 + Math.random() * 75 + "%";
+      firefly.style.animationDelay = -Math.random() * 9 + "s";
+      firefly.style.animationDuration = 6 + Math.random() * 7 + "s";
+      stage.appendChild(firefly);
+    }
+    for (let i = 0; i < 14; i++) {
+      const petal = document.createElement("div");
+      petal.className = "pt";
+      petal.style.left = Math.random() * 100 + "%";
+      petal.style.animationDuration = 12 + Math.random() * 12 + "s";
+      petal.style.animationDelay = -Math.random() * 20 + "s";
+      petal.style.opacity = .6 + Math.random() * .4;
+      stage.appendChild(petal);
+    }
+  </script>
+</body>
+</html>
