@@ -1353,15 +1353,15 @@
       clearTimeout(transitionTimer);
       transitionTimer = setTimeout(() => {
         if (generatedWinner === "cottage") {
-          window.location.href = "cottage-core.html";
+          window.location.href = "Cottage-core.html";
         } else if (generatedWinner === "street") {
-          window.location.href = "street-core.html";
+          window.location.href = "Street-core.html";
         } else if (generatedWinner === "nostalgia") {
-          window.location.href = "nostalgia-core.html";
+          window.location.href = "Nostalgia-core.html";
         } else if (generatedWinner === "dream") {
-          window.location.href = "dream-core.html";
+          window.location.href = "Dream-core.html";
         } else {
-          window.location.href = "cottage-core.html";
+          window.location.href = "Cottage-core.html";
         }
       }, 1050);
     });
@@ -1376,10 +1376,10 @@
     });
     document.getElementById("enter-selected-button").addEventListener("click", () => {
       const destinations = {
-        dream: "dream-core.html",
-        nostalgia: "nostalgia-core.html",
-        cottage: "cottage-core.html",
-        street: "street-core.html"
+        dream: "Dream-core.html",
+        nostalgia: "Nostalgia-core.html",
+        cottage: "Cottage-core.html",
+        street: "Street-core.html"
       };
       if (selectedCore && destinations[selectedCore]) {
         window.location.href = destinations[selectedCore];
